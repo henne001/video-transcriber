@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Video transcriber</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Video transcriber</h1>
+  <p id="speech" role="status">Checking the speech server</p>
+</header>
+
+<main>
+  <form id="form">
+    <h2>Pages with videos</h2>
+    <div id="rows"></div>
+    <button type="button" id="addRow">Add another page</button>
+    <div class="fields">
+      <p><label for="speed">Playback speed</label>
+        <select id="speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2" selected>2×</option><option value="3">3× (less accurate)</option></select></p>
+      <p><label for="language">Spoken language</label>
+        <select id="language"><option value="en">English</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="auto">Detect</option></select></p>
+      <button class="primary">Transcribe</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+
+  <section id="screen" class="closed">
+    <div class="bar">
+      <h2>Browser</h2>
+      <span id="loginHint" hidden>Log in here to continue</span>
+      <span class="grow"></span>
+      <button type="button" id="paste" hidden>Paste text</button>
+      <button type="button" id="forget" hidden>Forget logins</button>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="view">Show</button>
+    </div>
+    <div id="view"></div>
+  </section>
+
+  <section>
+    <h2>Transcripts</h2>
+    <p id="empty">Nothing yet. Pages you add appear here, with one line per video.</p>
+    <div id="pages"></div>
+  </section>
+</main>
+
+<dialog id="pasteDialog">
+  <form method="dialog">
+    <label for="pasteText">Text to type into the selected field of the browser</label>
+    <input id="pasteText" type="password" autocomplete="off">
+    <div class="buttons"><button type="button" id="pasteCancel">Cancel</button><button value="ok" class="primary">Type it</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

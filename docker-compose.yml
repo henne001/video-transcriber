@@ -1,0 +1,59 @@
+name: video-transcriber
+
+x-speech: &speech
+  restart: unless-stopped
+  volumes:
+    - speech-models:/home/ubuntu/.cache/huggingface/hub
+
+services:
+  # The web page, the browser that plays the videos, and the recorder.
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: video-transcriber:local
+    init: true
+    restart: unless-stopped
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${PORT:-4780}:4780"
+    environment:
+      TRANSCRIBE_SERVER: ${TRANSCRIBE_SERVER:-}
+      TRANSCRIBE_MODEL: ${TRANSCRIBE_MODEL:-}
+      TRANSCRIBE_FALLBACK: ${TRANSCRIBE_FALLBACK:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ${TRANSCRIPTS_DIR:-./transcripts}
+        target: /transcripts
+      # Messages to and from folder-helper.sh, which runs on your computer.
+      - type: bind
+        source: ./.folders
+        target: /folders
+      # Holds the login cookies of the browser inside the container.
+      - browser-profile:/profile
+
+  # Speech recognition (Speaches, faster-whisper). Exactly one of these two runs.
+  speech-gpu:
+    <<: *speech
+    profiles: [gpu]
+    image: ghcr.io/speaches-ai/speaches:latest-cuda@sha256:6ec12ebf890a17e0d4b242a8ba9e0eb1fb836e60e8a3c857aea9838d541579ac
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  speech-cpu:
+    <<: *speech
+    profiles: [cpu]
+    image: ghcr.io/speaches-ai/speaches:latest-cpu@sha256:21e3df06d842fb7802ab470dd77c25f0e8c0d22950e8d8c6ae886e851af53ef8
+    environment:
+      WHISPER__COMPUTE_TYPE: int8
+
+volumes:
+  speech-models:
+  browser-profile:

@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d0e18); --ink: light-dark(#14110f, #ecebf2);
+  --soft: light-dark(#f1f2f6, #181a29); --muted: light-dark(#5c5d68, #a3a4b3); --line: light-dark(#d5d7e0, #30334a);
+  --accent: light-dark(#1d2bd8, #8f9bff); --on-accent: light-dark(#ffffff, #0d0e18);
+  --ok: light-dark(#17703f, #6fd39b); --bad: light-dark(#b3261e, #ff9088); --warn: light-dark(#8a5300, #f2b95c);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, "Segoe UI", Roboto, sans-serif; }
+header, main { max-width: 1080px; margin: auto; padding-inline: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-top: 28px; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: 18px; margin: 0; }
+p { margin: 0; }
+main { display: grid; gap: 28px; padding-block: 24px 60px; }
+#speech { color: var(--muted); font-size: 14px; } #speech.bad { color: var(--bad); } #speech.ok { color: var(--ok); }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+input, select {
+  width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 44px;
+}
+::placeholder { color: var(--muted); opacity: 1; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+#form { background: var(--soft); border-radius: 14px; padding: 20px; }
+.fields { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-top: 14px; }
+.fields p { flex: 1 1 130px; } 
+button { font: inherit; font-size: 15px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; min-height: 40px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; min-height: 44px; padding-inline: 22px; }
+.error { color: var(--bad); } #error:not(:empty) { margin-top: 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grow { flex: 1; }
+#loginHint { color: var(--warn); font-weight: 600; }
+#view { aspect-ratio: 1280 / 800; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #222; }
+.closed #view { display: none; }
+#empty { color: var(--muted); margin-top: 8px; }
+article { border-top: 1px solid var(--line); padding-block: 16px; margin-top: 12px; }
+article h3 { font-size: 16px; margin: 0; overflow-wrap: anywhere; }
+article .url { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; background: var(--soft); border-radius: 8px; padding: 10px 14px; }
+li .name { overflow-wrap: anywhere; } li .state { font-size: 14px; color: var(--muted); text-align: right; }
+li .note { grid-column: 1 / -1; font-size: 14px; color: var(--warn); }
+progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
+.done .state { color: var(--ok); } .failed .state, .failed .note { color: var(--bad); }
+a { color: var(--accent); }
+details { font-size: 13px; color: var(--muted); margin-top: 8px; } pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
+dialog { background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(440px, 92vw); }
+dialog::backdrop { background: #0008; }
+.buttons { display: flex; justify-content: end; gap: 10px; margin-top: 16px; }
+#rows { display: grid; gap: 10px; margin: 12px 0; }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto; gap: 8px; }
+.row button { min-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .folder { text-align: left; }
+@media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .row input { grid-column: 1 / -1; } }
+.save { margin-top: 10px; } .save button { margin: 6px 8px 0 0; }
+[hidden] { display: none !important; }

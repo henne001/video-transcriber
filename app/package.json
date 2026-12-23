@@ -1,0 +1,12 @@
+{
+  "name": "video-transcriber",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "start": "node server.mjs", "test": "node --test ../tests/*.test.mjs" },
+  "dependencies": {
+    "@novnc/novnc": "^1.7.0",
+    "puppeteer-core": "^26.3.0",
+    "ws": "^8.23.4"
+  }
+}

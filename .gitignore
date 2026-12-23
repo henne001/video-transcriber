@@ -1,0 +1,8 @@
+.env
+node_modules/
+/transcripts/*
+!/transcripts/.gitkeep
+.idea/
+.vscode/
+/.folders/
+/.folders-picked/
