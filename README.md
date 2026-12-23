@@ -35,10 +35,10 @@ Files are named `<page title> - transcript.txt`. With several videos on one page
 
 ## Hardware
 
-| | Needs | Speed | Speech model |
-| --- | --- | --- | --- |
-| NVIDIA GPU | about 5 GB of free video memory, the driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) | 20 minutes of speech in about 1 minute (RTX 3090) | Whisper large-v2 |
-| CPU only | about 4 GB of free memory | 20 minutes of speech in about 7 minutes (4 cores of a Ryzen 7 5700X3D); older or slower processors take longer | Whisper medium, less accurate |
+| | Needs | Speed                                                                                                    | Speech model |
+| --- | --- |----------------------------------------------------------------------------------------------------------| --- |
+| NVIDIA GPU | about 5 GB of free video memory, the driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) | 20 minutes of speech in about 1 minute (RTX 3000 series)                                                 | Whisper large-v2 |
+| CPU only | about 4 GB of free memory | 20 minutes of speech in about 7 minutes (4 cores of a AMDM4 CPU); older or slower processors take longer | Whisper medium, less accurate |
 
 `./start` picks one for you. To choose yourself: `./start gpu` or `./start cpu`. These are separate Docker images; without an NVIDIA GPU you need the CPU one. AMD and Apple GPUs are not used. Recording always takes as long as the playback, whatever your hardware.
 
